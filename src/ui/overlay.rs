@@ -11,6 +11,7 @@ pub struct EguiOverlay {
     context: egui::Context,
     state: State,
     renderer: Renderer,
+    controls_open: bool,
 }
 
 pub struct UiFrame {
@@ -57,6 +58,7 @@ impl EguiOverlay {
             context,
             state,
             renderer,
+            controls_open: true,
         }
     }
 
@@ -73,8 +75,9 @@ impl EguiOverlay {
         let raw_input = self.state.take_egui_input(window);
         let mut actions = UiActions::default();
 
+        let controls_open = &mut self.controls_open;
         let full_output = self.context.run_ui(raw_input, |ui| {
-            draw_controls(ui, scene, stats, &mut actions);
+            draw_controls(ui, scene, stats, &mut actions, controls_open);
         });
         self.state
             .handle_platform_output(window, full_output.platform_output.clone());
@@ -158,7 +161,13 @@ fn draw_controls(
     scene: &mut Scene,
     stats: UiFrameStats,
     actions: &mut UiActions,
+    controls_open: &mut bool,
 ) {
+    if !*controls_open {
+        draw_collapsed_controls(root_ui, stats, controls_open);
+        return;
+    }
+
     egui::Panel::left("math_field_controls")
         .resizable(false)
         .default_size(318.0)
@@ -173,12 +182,21 @@ fn draw_controls(
         )
         .show_inside(root_ui, |ui| {
             ui.set_width(292.0);
-            ui.heading(RichText::new("Math Field Engine").size(17.0));
+            ui.horizontal(|ui| {
+                ui.heading(RichText::new("Math Field Engine").size(17.0));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.button("Hide").clicked() {
+                        *controls_open = false;
+                    }
+                });
+            });
             ui.add_space(2.0);
             ui.label(
                 RichText::new(format!(
-                    "{:.0} particles  |  {} fields  |  {:.1} fps",
-                    stats.particle_count, stats.field_count, stats.fps
+                    "{} particles  |  {} fields  |  {:.1} fps",
+                    format_count(stats.particle_count),
+                    stats.field_count,
+                    stats.fps
                 ))
                 .color(Color32::from_rgb(142, 190, 205)),
             );
@@ -199,6 +217,37 @@ fn draw_controls(
                     }
                     ui.separator();
                     actions_section(ui, scene, actions);
+                });
+        });
+}
+
+fn draw_collapsed_controls(root_ui: &mut egui::Ui, stats: UiFrameStats, controls_open: &mut bool) {
+    egui::Area::new(egui::Id::new("math_field_controls_collapsed"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(egui::pos2(12.0, 12.0))
+        .show(root_ui.ctx(), |ui| {
+            egui::Frame::new()
+                .fill(Color32::from_rgba_premultiplied(5, 9, 13, 214))
+                .stroke(Stroke::new(
+                    1.0,
+                    Color32::from_rgba_premultiplied(92, 180, 210, 105),
+                ))
+                .corner_radius(egui::CornerRadius::same(8))
+                .inner_margin(egui::Margin::symmetric(10, 8))
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        if ui.button("Controls").clicked() {
+                            *controls_open = true;
+                        }
+                        ui.label(
+                            RichText::new(format!(
+                                "{} pts  |  {:.1} fps",
+                                format_count(stats.particle_count),
+                                stats.fps
+                            ))
+                            .color(Color32::from_rgb(142, 190, 205)),
+                        );
+                    });
                 });
         });
 }
@@ -306,4 +355,12 @@ fn apply_style(ctx: &egui::Context) {
     style.spacing.item_spacing = egui::vec2(8.0, 7.0);
     style.spacing.button_padding = egui::vec2(8.0, 4.0);
     ctx.set_global_style(style);
+}
+
+fn format_count(count: u32) -> String {
+    if count >= 1_000 {
+        format!("{:.1}k", count as f32 / 1_000.0)
+    } else {
+        count.to_string()
+    }
 }

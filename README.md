@@ -12,6 +12,7 @@ A native Rust/wgpu creative graphics engine where points, particles, splats, and
 - [x] compute wave field
 - [x] live wave/ripple field descriptors
 - [x] clean egui control overlay
+- [x] collapsible control overlay
 - [x] pause, time scale, reset controls
 - [x] live particle, wave, and ripple tuning
 - [ ] pointer-driven field interaction
@@ -27,6 +28,7 @@ cargo run
 
 - Close the window to exit.
 - Use the left control panel to pause, reset time, tune particle rendering, and adjust wave/ripple fields.
+- Click Hide to collapse the panel, then Controls to bring it back.
 - Left mouse drag: orbit.
 - Right or middle mouse drag: pan.
 - Scroll: zoom.

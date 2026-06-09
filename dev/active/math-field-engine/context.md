@@ -14,6 +14,7 @@ Current state after the UI/control pass:
 - A native egui side panel exposes pause, time scale, particle render controls, wave controls, ripple controls, and reset actions.
 - UI input is routed before camera input so dragging sliders does not move the camera.
 - `egui-winit` is built without clipboard support while this overlay only uses buttons/sliders; this avoids the Wayland clipboard worker crash observed on one-frame exit smoke tests.
+- The main UI is intentionally the original simple egui panel with a small collapse/reopen control; the liquid-glass and web UI experiments were discarded.
 
 Important constraints from the brief:
 

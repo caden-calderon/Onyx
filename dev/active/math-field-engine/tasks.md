@@ -21,6 +21,7 @@
 - [x] Add live particle render controls.
 - [x] Add live wave/ripple tuning.
 - [x] Route UI input before camera input.
+- [x] Add collapsible controls.
 - [ ] Add transient mouse ripples.
 - [ ] Add vortex/gravity field descriptors.
 - [ ] Add field presets.
