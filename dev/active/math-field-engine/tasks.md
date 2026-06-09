@@ -1,0 +1,27 @@
+# Math Field Engine Tasks
+
+- [x] Initialize Rust project.
+- [x] Add dependencies.
+- [x] Add module skeleton.
+- [x] Add README.
+- [x] Implement `winit` app shell.
+- [x] Implement `wgpu` surface/device/context setup.
+- [x] Add resize guarding.
+- [x] Add GPU-safe `ParticleGpu`, `FrameUniforms`, and `FieldGpu`.
+- [x] Generate a static particle grid.
+- [x] Render the grid as instanced splat quads.
+- [x] Add orbit camera input.
+- [x] Add compute ping-pong pass.
+- [x] Implement sine wave compute shader.
+- [x] Add wave field descriptors.
+- [x] Add radial ripple field descriptor support.
+- [x] Color/emission by wave height and energy.
+- [x] Add egui overlay boundary.
+- [x] Add pause/time-scale controls.
+- [x] Add live particle render controls.
+- [x] Add live wave/ripple tuning.
+- [x] Route UI input before camera input.
+- [ ] Add transient mouse ripples.
+- [ ] Add vortex/gravity field descriptors.
+- [ ] Add field presets.
+- [ ] Add polished interaction affordances after the core controls settle.

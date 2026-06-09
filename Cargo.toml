@@ -1,0 +1,16 @@
+[package]
+name = "math-field-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bytemuck = { version = "1.25.0", features = ["derive"] }
+egui = "0.34.3"
+egui-wgpu = { version = "0.34.3", default-features = false }
+egui-winit = { version = "0.34.3", default-features = false, features = ["wayland", "x11"] }
+glam = "0.33.1"
+pollster = "0.4.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+wgpu = "29.0.3"
+winit = "0.30.13"
